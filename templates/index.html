@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shop Checklist</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f6fa;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        input, select, button {
+            padding: 10px;
+            margin: 5px;
+            width: 90%;
+        }
+
+        button {
+            background: #27ae60;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .item {
+            background: #ecf0f1;
+            margin: 5px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>🛒 Shop Checklist</h2>
+
+    <!-- SEARCH -->
+    <form method="GET">
+        <input type="text" name="search" placeholder="🔎 Search item">
+        <button type="submit">Search</button>
+    </form>
+
+    <!-- ADD ITEM -->
+    <form method="POST">
+        <input type="text" name="item" placeholder="Enter item" required>
+
+        <select name="category" required>
+            <option value="">Select Category</option>
+            <option>Vegetable</option>
+            <option>Fruit</option>
+            <option>Grocery</option>
+        </select>
+
+        <input type="number" name="quantity" placeholder="Quantity">
+
+        <button type="submit">Add Item</button>
+    </form>
+
+    <br>
+
+    <a href="/export_pdf">
+        <button>🧾 Export PDF</button>
+    </a>
+
+    <hr>
+
+    <!-- ITEMS -->
+    {% for item in items %}
+        <div class="item">
+            {% if item[4] %}
+                ✅
+            {% else %}
+                ⬜
+            {% endif %}
+
+            <b>{{ item[1] }}</b>
+            ({{ item[2] }}) - Qty: {{ item[3] }}
+
+            <br><br>
+
+            <a href="/complete/{{ item[0] }}">
+                <button>Toggle</button>
+            </a>
+
+            <a href="/delete/{{ item[0] }}">
+                <button style="background:red;">Delete</button>
+            </a>
+        </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>
